@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة الطعام في الجهاز الهضمي | الصف الرابع</title>
+<style>
+:root{--ink:#24324b;--blue:#2878b9;--teal:#20a89a;--gold:#ffbf47;--pink:#ff7894;--paper:#fffdf7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#e4f7ff,#fff1f5);color:var(--ink);min-height:100vh}
+header{text-align:center;padding:24px 14px 12px}
+h1{margin:0;color:#176b9d;font-size:clamp(25px,4vw,38px)}
+header p{margin:8px 0;color:#53647b;font-size:17px}
+.wrap{max-width:1000px;margin:auto;padding:12px 16px 35px}
+.panel{background:#ffffffed;border:2px solid #d8edf6;border-radius:24px;padding:20px;box-shadow:0 10px 25px #41627a18;margin:14px 0}
+.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{background:#e8f7ff;border-radius:30px;padding:9px 15px;font-weight:bold}
+.progress{height:12px;background:#e9edf3;border-radius:20px;overflow:hidden;margin:15px 0}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#20b7a4,#67c7ed);transition:.3s}
+button{border:0;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:bold;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:#237fb7;color:white}.secondary{background:#e7f5fb;color:#176b9d}.gold{background:#ffca62;color:#654600}
+.screen{display:none}.screen.active{display:block}
+.hero{text-align:center;padding:24px 10px}
+.hero .emoji{font-size:72px}
+.hero h2{font-size:27px;color:#167b91}
+.hero p{font-size:18px;line-height:1.9;max-width:700px;margin:10px auto 20px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.option{background:#f4fbff;border:2px solid #d5eaf5;color:#28445d;text-align:right;min-height:62px}
+.option.correct{background:#e2f8e9;border-color:#35b56b;color:#176537}
+.option.wrong{background:#fff0f0;border-color:#ef8585;color:#9c3030}
+.feedback{min-height:34px;font-weight:bold;font-size:17px;margin:12px 0}
+.organ{display:flex;align-items:center;gap:15px;background:#f8fbff;border-radius:18px;padding:15px;margin:10px 0}
+.organ .big{font-size:40px;min-width:55px;text-align:center}
+.organ p{margin:4px 0;line-height:1.7}
+.matchrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin:12px 0}
+select{width:100%;padding:12px;border:2px solid #cfe4ef;border-radius:12px;font-size:16px;background:white;color:#24324b}
+.badge{display:inline-block;background:#fff2cc;color:#7a5700;padding:5px 10px;border-radius:20px;font-weight:bold}
+footer{text-align:center;color:#708196;padding:10px}
+@media(max-width:560px){.panel{padding:15px}.matchrow{grid-template-columns:1fr}.organ{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+<h1>🧭 رحلة الطعام في الجهاز الهضمي</h1>
+<p>لعبة علوم تفاعلية ممتعة لطلاب الصف الرابع</p>
+</header>
+<div class="wrap">
+<div class="panel">
+ <div class="topline"><span class="pill">⭐ النقاط: <span id="score">0</span></span><span class="pill">🎯 السؤال <span id="step">0</span> من 8</span><span class="pill">🏅 <span id="rank">مستكشف صغير</span></span></div>
+ <div class="progress"><div id="bar"></div></div>
+ <section id="start" class="screen active hero">
+  <div class="emoji">🍎➡️🧑‍🔬</div>
+  <h2>هل أنت مستعد لرحلة الطعام؟</h2>
+  <p>رافق لقمة الطعام في رحلتها داخل جسم الإنسان، واكتشف أعضاء الجهاز الهضمي ووظيفة كل عضو. أجب عن الأسئلة واجمع النجوم!</p>
+  <button class="primary" onclick="begin()">ابدأ المغامرة 🚀</button>
+ </section>
+ <section id="quiz" class="screen">
+  <span class="badge" id="kind">اختر الإجابة الصحيحة</span>
+  <h2 id="question"></h2>
+  <div id="answers" class="options"></div>
+  <div id="feedback" class="feedback" aria-live="polite"></div>
+  <button id="next" class="primary" onclick="nextQuestion()" style="display:none">السؤال التالي ←</button>
+ </section>
+ <section id="organs" class="screen">
+  <h2>🧩 تعرّف إلى محطات الرحلة</h2>
+  <p>اقرأ وظيفة كل عضو، ثم انتقل إلى التحدي الأخير.</p>
+  <div class="organ"><div class="big">👄</div><div><b>الفم</b><p>يمضغ الطعام ويخلطه باللعاب ليصبح أسهل في البلع.</p></div></div>
+  <div class="organ"><div class="big">〰️</div><div><b>المريء</b><p>أنبوب ينقل الطعام من الفم إلى المعدة.</p></div></div>
+  <div class="organ"><div class="big">🥣</div><div><b>المعدة</b><p>تخلط الطعام بالعصارات الهاضمة وتحوّله إلى خليط لين.</p></div></div>
+  <div class="organ"><div class="big">🌀</div><div><b>الأمعاء الدقيقة</b><p>يكتمل فيها الهضم، وتُمتص معظم المواد الغذائية إلى الدم.</p></div></div>
+  <div class="organ"><div class="big">🟤</div><div><b>الأمعاء الغليظة</b><p>تمتص الماء من بقايا الطعام وتساعد على تكوين الفضلات.</p></div></div>
+  <button class="primary" onclick="startFinal()">أنا جاهز للتحدي! 🏁</button>
+ </section>
+ <section id="final" class="screen">
+  <h2>🏁 رتّب محطات رحلة الطعام</h2>
+  <p>اختر العضو المناسب لكل مرحلة بالترتيب من بداية الرحلة.</p>
+  <div id="matching"></div>
+  <div id="finalFeedback" class="feedback"></div>
+  <button class="primary" onclick="checkOrder()">تحقّق من إجاباتي</button>
+  <button class="secondary" onclick="restart()">العب من جديد ↻</button>
+ </section>
+ <section id="result" class="screen hero">
+  <div class="emoji">🏆🎉</div>
+  <h2>أحسنت يا بطل العلوم!</h2>
+  <p id="resultText"></p>
+  <p>تذكّر: يساعد الجهاز الهضمي جسمنا على الاستفادة من الطعام.</p>
+  <button class="primary" onclick="restart()">إعادة اللعب 🔄</button>
+ </section>
+</div>
+<footer>إعداد تعليمي تفاعلي • مادة العلوم • الصف الرابع</footer>
+</div>
+<script>
+const questions=[
+{q:"أين تبدأ عملية الهضم؟",a:["في الفم","في المعدة","في الأمعاء الغليظة"],c:0,e:"يبدأ الهضم في الفم؛ حيث نمضغ الطعام ويختلط باللعاب."},
+{q:"ما وظيفة الأسنان؟",a:["امتصاص الماء","تقطيع وطحن الطعام","نقل الطعام إلى المعدة"],c:1,e:"تقطّع الأسنان الطعام وتطحنه إلى قطع أصغر."},
+{q:"ما العضو الذي ينقل الطعام من الفم إلى المعدة؟",a:["المريء","الأمعاء الدقيقة","الكبد"],c:0,e:"المريء أنبوب عضلي ينقل الطعام إلى المعدة."},
+{q:"ماذا يحدث للطعام في المعدة؟",a:["يُضخ إلى القلب","يُخلط بالعصارات الهاضمة","يتحول إلى هواء"],c:1,e:"تخلط المعدة الطعام بالعصارات الهاضمة."},
+{q:"أين يُمتص معظم الغذاء المهضوم إلى الدم؟",a:["الفم","المريء","الأمعاء الدقيقة"],c:2,e:"تمتص الأمعاء الدقيقة معظم المواد الغذائية."},
+{q:"ما وظيفة الأمعاء الغليظة؟",a:["امتصاص الماء","مضغ الطعام","إنتاج اللعاب"],c:0,e:"تمتص الأمعاء الغليظة الماء من بقايا الطعام."},
+{q:"أي مما يأتي يُعد جزءًا من الجهاز الهضمي؟",a:["الرئتان","المعدة","القصبة الهوائية"],c:1,e:"المعدة عضو أساسي في الجهاز الهضمي."},
+{q:"ما الترتيب الصحيح لمسار الطعام؟",a:["الفم ← المريء ← المعدة","المعدة ← الفم ← المريء","المريء ← المعدة ← الفم"],c:0,e:"تبدأ رحلة الطعام بالفم ثم المريء ثم المعدة، وبعدها الأمعاء."}
+];
+let index=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function update(){ $('score').textContent=score;$('step').textContent=Math.min(index,8);$('bar').style.width=(Math.min(index,8)/8*100)+'%';$('rank').textContent=score>=50?'خبير الجهاز الهضمي':score>=20?'باحث نشيط':'مستكشف صغير';}
+function begin(){index=0;score=0;update();show('quiz');renderQuestion()}
+function renderQuestion(){answered=false;let q=questions[index];$('kind').textContent='السؤال '+(index+1);$('question').textContent=q.q;$('feedback').textContent='';$('next').style.display='none';$('answers').innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='option';b.textContent=a;b.onclick=()=>choose(i,b);$('answers').appendChild(b)});update()}
+function choose(i,btn){if(answered)return;answered=true;let q=questions[index];[...$('answers').children].forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add('correct')});if(i===q.c){score+=10;$('feedback').textContent='رائع! إجابة صحيحة ⭐ '+q.e}else{$('feedback').textContent='محاولة جميلة! الإجابة الصحيحة مميزة بالأخضر. '+q.e;btn.classList.add('wrong')} $('next').style.display='inline-block';update()}
+function nextQuestion(){index++;if(index<questions.length){renderQuestion()}else{update();show('organs')}}
+function startFinal(){show('final');let stages=['المحطة الأولى: بداية الهضم','المحطة الثانية: نقل الطعام','المحطة الثالثة: خلط الطعام وهضمه','المحطة الرابعة: امتصاص معظم الغذاء','المحطة الخامسة: امتصاص الماء'];let opts=['الفم','المريء','المعدة','الأمعاء الدقيقة','الأمعاء الغليظة'];$('matching').innerHTML='';stages.forEach((s,i)=>{let row=document.createElement('div');row.className='matchrow';let label=document.createElement('b');label.textContent=s;let sel=document.createElement('select');sel.id='m'+i;sel.innerHTML='<option value="">اختر العضو...</option>'+opts.map((o,j)=>`<option value="${j}">${o}</option>`).join('');row.append(label,sel);$('matching').appendChild(row)});$('finalFeedback').textContent=''}
+function checkOrder(){let vals=[0,1,2,3,4].map(i=>Number($('m'+i).value));if([0,1,2,3,4].some(i=>$('m'+i).value==='')){$('finalFeedback').textContent='أكمل اختيار الأعضاء الخمسة أولًا.';return}let correct=vals.every((v,i)=>v===i);if(correct){score+=20;$('finalFeedback').textContent='ممتاز! رتّبت الرحلة ترتيبًا صحيحًا، حصلت على 20 نقطة إضافية 🎉';$('resultText').textContent='جمعت '+score+' نقطة! أنت نجم الجهاز الهضمي.';update();$('bar').style.width='100%';setTimeout(()=>show('result'),1400)}else{$('finalFeedback').textContent='ليس تمامًا! تذكّر: الفم، المريء، المعدة، الأمعاء الدقيقة، ثم الأمعاء الغليظة. حاول مرة أخرى.'}}
+function restart(){index=0;score=0;update();show('start')}
+</script>
+</body>
+</html>
